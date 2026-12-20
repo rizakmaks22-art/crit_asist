@@ -15,5 +15,5 @@ jobs:
       - run: gradle build
       - uses: actions/upload-artifact@v4
         with:
-          name: helper-mod
+          name: crit.asist-mod
           path: build/libs/*.jar
