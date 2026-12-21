@@ -3,18 +3,17 @@ package com.example.helper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.entity.Entity;
 
-/** Step per tick: elytra -> chestplate, select mace, hit, back to elytra, restore slot. */
 public class ElytraMace {
-    private static final int CHEST_SLOT = 6; // InventoryMenu chest armor slot
+    private static final int CHEST_SLOT = 6;
 
     private int step = -1;
     private int chestplateSlot = -1;
@@ -26,13 +25,12 @@ public class ElytraMace {
         return eq != null && eq.slot() == EquipmentSlot.CHEST && !s.is(Items.ELYTRA);
     }
 
-    /** Move item between two menu slots using 3 pickup clicks (swaps them). */
     private static void swapSlots(Minecraft mc, int a, int b) {
         Player p = mc.player;
         int id = p.inventoryMenu.containerId;
-        mc.gameMode.handleInventoryMouseClick(id, a, 0, ClickType.PICKUP, p);
-        mc.gameMode.handleInventoryMouseClick(id, b, 0, ClickType.PICKUP, p);
-        mc.gameMode.handleInventoryMouseClick(id, a, 0, ClickType.PICKUP, p);
+        mc.gameMode.handleContainerInput(id, a, 0, ContainerInput.PICKUP, p);
+        mc.gameMode.handleContainerInput(id, b, 0, ContainerInput.PICKUP, p);
+        mc.gameMode.handleContainerInput(id, a, 0, ContainerInput.PICKUP, p);
     }
 
     public void start(Minecraft mc) {
@@ -62,16 +60,16 @@ public class ElytraMace {
         if (step == -1) return;
         var p = mc.player;
         switch (step) {
-            case 0 -> swapSlots(mc, CHEST_SLOT, chestplateSlot);          // elytra -> chestplate
-            case 1 -> {                                                    // hit
+            case 0 -> swapSlots(mc, CHEST_SLOT, chestplateSlot);
+            case 1 -> {
                 if (target != null && target.isAlive()) {
                     mc.gameMode.attack(p, target);
                     p.swing(InteractionHand.MAIN_HAND);
                 }
             }
-            case 2 -> swapSlots(mc, CHEST_SLOT, chestplateSlot);          // chestplate -> elytra
+            case 2 -> swapSlots(mc, CHEST_SLOT, chestplateSlot);
             default -> {
-                p.getInventory().setSelectedSlot(prevHotbar);              // fireworks slot untouched
+                p.getInventory().setSelectedSlot(prevHotbar);
                 step = -1;
                 target = null;
                 return;
