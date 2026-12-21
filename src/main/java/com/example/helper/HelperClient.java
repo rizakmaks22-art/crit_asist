@@ -26,9 +26,9 @@ public class HelperClient implements ClientModInitializer {
                     && down(w, GLFW.GLFW_KEY_RIGHT_ALT)
                     && down(w, GLFW.GLFW_KEY_LEFT_SHIFT);
 
-            boolean t = combo && down(w, GLFW.GLFW_KEY_T);
-            boolean o = combo && down(w, GLFW.GLFW_KEY_C);
-            boolean k = combo && down(w, GLFW.GLFW_KEY_M);
+            boolean i = combo && down(w, GLFW.GLFW_KEY_I);
+            boolean o = combo && down(w, GLFW.GLFW_KEY_O);
+            boolean z = combo && down(w, GLFW.GLFW_KEY_Z);
 
             if (t && !wasT) Totem.toOffhand(mc);
             if (c && !wasC) {
