@@ -2,16 +2,9 @@ package com.example.helper;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
-/**
- * Combos: Right Alt + Left Shift + letter
- *   T - totem to offhand
- *   C - toggle crit hint
- *   M - elytra -> chestplate, mace hit on the player you look at, back to elytra
- */
 public class HelperClient implements ClientModInitializer {
     private boolean wasT, wasC, wasM;
     private boolean critHint = false;
@@ -29,7 +22,7 @@ public class HelperClient implements ClientModInitializer {
 
             elytraMace.tick(mc);
 
-            boolean combo = mc.screen == null
+            boolean combo = mc.gui.screen() == null
                     && down(w, GLFW.GLFW_KEY_RIGHT_ALT)
                     && down(w, GLFW.GLFW_KEY_LEFT_SHIFT);
 
@@ -40,7 +33,7 @@ public class HelperClient implements ClientModInitializer {
             if (t && !wasT) Totem.toOffhand(mc);
             if (c && !wasC) {
                 critHint = !critHint;
-                mc.gui.setOverlayMessage(Component.literal("Crit hint: " + (critHint ? "ON" : "OFF")), false);
+                mc.gui.hud.setOverlayMessage(Component.literal("Crit hint: " + (critHint ? "ON" : "OFF")), false);
             }
             if (m && !wasM) elytraMace.start(mc);
             wasT = t; wasC = c; wasM = m;
